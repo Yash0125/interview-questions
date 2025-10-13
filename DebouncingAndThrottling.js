@@ -28,6 +28,42 @@ const betterFunc = myDebounce(getData, 1000);
 
 // assume one button onclick="newFun()"
 
+// for react
+import { useState, useEffect } from "react";
+import "./styles.css";
+
+export default function App() {
+  const [text, setText] = useState("");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (text) {
+        console.log("Debounced value:", text);
+      }
+    }, 1000);
+
+    // Cleanup: clear timeout if text changes before 1 second
+    return () => clearTimeout(timer);
+  }, [text]);
+
+  return (
+    <div className="App">
+      <h1>Hello CodeSandbox</h1>
+      <h2>Start editing to see some magic happen!</h2>
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+    </div>
+  );
+}
+
+// ------------------------------------------
+
+
+
+
 function throttle(call, delay) {
   let timeoutId;
 

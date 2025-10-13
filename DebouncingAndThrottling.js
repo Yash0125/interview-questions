@@ -27,6 +27,24 @@ function myDebounce(call, delay) {
 const betterFunc = myDebounce(getData, 1000);
 
 // assume one button onclick="newFun()"
+//  js interview experince implementation
+
+const debounceID = document.getElementById("debounce");
+
+debounceID.addEventListener("input", debounce());
+//1000
+
+function debounce(e) {
+  //   console.log("eventvalue", e.target.value);
+  let timer;
+  return function (e) {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      console.log("eventvalue_debounce", e.target.value);
+    }, 1000);
+  };
+}
+// ---------------------------------------
 
 // for react
 import { useState, useEffect } from "react";

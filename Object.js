@@ -211,6 +211,7 @@
 
 // let objClone=Object.assign({},user) // method-1
 // let objClone2=JSON.parse(JSON.stringify(user));// method-2
+// let objClone3={...user};// method-3
 
 
 // interview questions of object

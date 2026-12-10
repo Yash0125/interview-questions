@@ -229,3 +229,59 @@
 //     .then(function () {
 //         console.log("success 4");
 //     }) // Erro1, success 4
+
+
+
+
+function orderPizza(name) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(`Pizza ordered: ${name}`);
+    }, 1000);
+  });
+}
+
+function preparePizza(name) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(`Pizza prepared: ${name}`);
+    }, 1000);
+  });
+}
+
+function deliverPizza(name) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(`Pizza delivered: ${name}`);
+    }, 1000);
+  });
+}
+
+// Recursive function to execute promises sequentially
+function promRecurse(funcPromises) {
+
+  // Base condition: Stop when all functions are executed
+  if (funcPromises.length === 0) return;
+
+  // Get the first function and remove it from the array
+  const currPromise = funcPromises.shift();
+
+  // Execute the current promise
+  currPromise()
+    .then((res) => console.log(res))
+    .catch((err) => console.error(err))
+    .finally(() => {
+      // Call the same function recursively for the next promise
+      promRecurse(funcPromises);
+    });
+}
+
+// Execute all three operations one by one
+promRecurse([
+  () => orderPizza("Margherita"),
+  () => preparePizza("Margherita"),
+  () => deliverPizza("Margherita"),
+]);
+
+
+
